@@ -480,3 +480,21 @@
   });
   box.style.setProperty('--sets', 4);
 })();
+
+// Case-study section list: highlight the section being read.
+(() => {
+  const links = [...document.querySelectorAll('.cs-toc a')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const set = (id) => links.forEach((a) => {
+    const on = a === byId.get(id);
+    a.classList.toggle('is-current', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
+  set(links[0].getAttribute('href').slice(1));
+  const io = new IntersectionObserver((entries) => {
+    const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (vis.length) set(vis[0].target.id);
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();

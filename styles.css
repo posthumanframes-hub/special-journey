@@ -1487,3 +1487,108 @@ body { line-height: 1.6; }
 .article { padding-top: clamp(32px, 6vw, 80px); padding-bottom: var(--section-y); }
 .article__section, .case__section { margin-top: var(--section-y); }
 .article__section { padding-top: calc(var(--section-y) * .5); }
+
+/* =====================================================================
+   Case-study layout: breadcrumb + sticky section list on the left,
+   a ~760px reading column with a wide hero above it.
+   ===================================================================== */
+.cs {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 96px);
+  padding: clamp(24px, 4vw, 48px) var(--gutter) var(--section-y);
+  align-items: start;
+}
+.cs-crumb, .cs-toc { grid-column: 1; }
+.cs-crumb {
+  grid-row: 1; position: sticky; top: 80px; z-index: 2;
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45em;
+  font: 400 .95rem/1.4 var(--sans); color: var(--muted-text);
+}
+.cs-crumb svg { width: 16px; height: 10px; rotate: 180deg; color: var(--muted-text); }
+.cs-crumb a { color: var(--muted-text); text-decoration: none; }
+.cs-crumb a:hover { color: var(--accent); }
+.cs-crumb [aria-current] { color: var(--heading); }
+.cs-toc { grid-row: 2; position: sticky; top: clamp(200px, 34vh, 300px); }
+.cs-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.cs-toc a {
+  position: relative; display: block; padding-left: 14px;
+  font: 400 1rem/1.35 var(--sans); color: var(--muted-text); text-decoration: none;
+  transition: color 200ms;
+}
+.cs-toc a:hover { color: var(--heading); }
+.cs-toc a.is-current { color: var(--accent); }
+.cs-toc a.is-current::before {
+  content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; background: var(--accent);
+}
+.cs-main { grid-column: 2; grid-row: 1 / span 3; min-width: 0; max-width: 980px; }
+
+/* hero: wide banner */
+.cs-hero { margin: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 2 / 1; position: relative; }
+.cs-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-hero--gradient {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(60% 80% at 15% 85%, #C9B6FF 0%, transparent 60%),
+    radial-gradient(70% 70% at 90% 10%, #E3D6FF 0%, transparent 60%),
+    linear-gradient(135deg, #6F56A6 0%, #8B6FD0 45%, #B99AF7 100%);
+}
+.cs-hero__title { font: 500 clamp(2rem, 4.5vw, 3.4rem)/1 var(--sans); letter-spacing: -.02em; color: #fff; }
+.cs-hero__logo { position: absolute; right: 16px; bottom: 16px; width: auto; height: 44px !important; border-radius: 6px; background: #fff; padding: 4px; object-fit: contain !important; }
+
+/* head */
+.cs-head, .cs-sec, .cs-more, .cs .case__next { max-width: 760px; margin-inline: auto; }
+.cs-head { padding-top: clamp(32px, 4vw, 48px); }
+.cs-kicker { font: 500 .72rem/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.cs-head h1 { margin-top: .6rem; font: 400 clamp(2.2rem, 4vw, 3.2rem)/1.1 var(--serif); letter-spacing: -.015em; color: var(--heading); }
+.cs-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 32px; margin: clamp(28px, 3vw, 40px) 0 0; }
+.cs-meta dt { font: 400 1rem/1.4 var(--sans); color: var(--muted-text); }
+.cs-meta dd { margin: .4rem 0 0; font: 400 1rem/1.5 var(--sans); color: var(--heading); }
+
+/* sections */
+.cs-sec { padding-top: var(--section-y); margin-top: var(--section-y); border-top: 1px solid var(--divider); scroll-margin-top: 80px; }
+.cs-head + .cs-sec { margin-top: calc(var(--section-y) * .6); }
+.cs-label { font: 400 1rem/1.4 var(--sans); color: var(--muted-text); }
+.cs-sec h2 { margin-top: 1.4rem; font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.15 var(--serif); letter-spacing: -.01em; color: var(--heading); }
+.cs-sec h3 { margin-top: clamp(36px, 5vw, 56px); font: 400 clamp(1.35rem, 2vw, 1.6rem)/1.25 var(--serif); color: var(--heading); }
+.cs-sec h4 { font: 500 1.05rem/1.35 var(--sans); color: var(--heading); }
+.cs-lede, .cs-body { margin-top: 1.2rem; font: 400 1.08rem/1.65 var(--sans); color: var(--muted-text); max-width: none; }
+.cs-lede:empty { display: none; }
+.cs-body { margin-top: .6rem; }
+.cs-cols { display: grid; gap: 24px 32px; margin-top: clamp(28px, 3vw, 40px); }
+.cs-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-cols--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-cols p { margin-top: .5rem; font: 400 1rem/1.6 var(--sans); color: var(--muted-text); }
+
+/* figures */
+.cs-panel {
+  position: relative; margin: clamp(24px, 3vw, 36px) 0 0;
+  min-height: 260px; border-radius: 4px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border: 1px solid var(--divider);
+}
+.cs-panel--tall { min-height: 340px; margin: 0; }
+.cs-tag { position: absolute; left: 16px; top: 14px; font: 400 .78rem/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--muted-text); }
+.cs-panel__ph { padding: 24px; text-align: center; font-size: .9rem; }
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(24px, 3vw, 36px); }
+.cs-side { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; margin-top: clamp(28px, 4vw, 56px); }
+.cs-side__text p { margin-top: .5rem; color: var(--muted-text); line-height: 1.6; }
+.cs-quote { margin: clamp(36px, 5vw, 56px) 0 0; padding-left: 22px; border-left: 1px solid var(--muted-text); }
+.cs-quote p { font: italic 400 clamp(1.2rem, 1.8vw, 1.45rem)/1.4 var(--serif); color: var(--heading); }
+.cs-more { margin-top: var(--section-y); }
+.cs .case__next { margin-top: var(--section-y); }
+
+@media (max-width: 960px) {
+  .cs { grid-template-columns: 1fr; }
+  .cs-crumb { position: static; grid-row: 1; margin-bottom: 20px; }
+  .cs-toc { display: none; }
+  .cs-main { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .cs-cols--3, .cs-cols--2, .cs-pair, .cs-side { grid-template-columns: 1fr; }
+  .cs-hero { aspect-ratio: 4 / 3; }
+  .cs-panel { min-height: 200px; } .cs-panel--tall { min-height: 240px; }
+}
+.cs .ph { background: none; padding: 0; border-radius: 0; color: var(--muted-text); text-decoration: underline dashed rgb(var(--orbit) / .7); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.cs-sec h3.cs-mini { margin-top: 0; font: 500 1.05rem/1.35 var(--sans); color: var(--heading); }
+@media (max-width: 640px) { .cs-hero img[src*="air-india"] { object-position: 82% center; } }

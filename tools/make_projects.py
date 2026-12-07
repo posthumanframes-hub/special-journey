@@ -72,7 +72,7 @@ def grid(current):
     """2 x 2 grid of every Air India project; the current one is marked."""
     cards = []
     for p in PROJECTS:
-        href = "air-india.html#featured" if p["slug"] == FEATURED else f"air-india-{p['slug']}.html"
+        href = "air-india.html" if p["slug"] == FEATURED else f"air-india-{p['slug']}.html"
         tag = "Case study" if p["slug"] == FEATURED else p["tag"]
         cur = ' aria-current="page"' if p["slug"] == current else ""
         cards.append(f'''        <li><a class="pcard" href="{href}"{cur}>
@@ -88,57 +88,6 @@ def grid(current):
       </ul>
     </nav>
 '''
-
-
-def page(top, bottom):
-    f = next(p for p in PROJECTS if p["slug"] == FEATURED)
-    others = [p for p in PROJECTS if p["slug"] != FEATURED]
-    before = PH.format(f["before"]) if f["before"].startswith("[") else f["before"]
-    meta = "".join(f'<div><dt>{k}</dt><dd>{PH.format("To add")}</dd></div>' for k in ["Role", "Team", "Timeline", "Platform"])
-    links = "\n".join(f'''        <li><a href="air-india-{p["slug"]}.html"><span class="more__tag">{p["tag"]}</span><span class="more__title">{p["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>''' for p in others)
-    section = lambda h, hint: f'''      <section class="case__section">
-        <h3>{h}</h3>
-        {ph_block(hint)}
-      </section>
-'''
-    body = f'''<main class="article case" id="article">
-    <a class="back-link" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the work</a>
-
-    <header class="case__head">
-      <p class="article__kicker">Work · Air India Ltd.</p>
-      <h1>Projects with Air India Ltd.</h1>
-      <figure class="brand-banner"><img src="assets/air-india.webp" width="800" height="450" alt="Air India brand artwork: the Air India wordmark on a deep red and aubergine background with a gold window frame."></figure>
-      {ph_block("A two-line introduction: your role at Air India, the years, and the kind of problems you worked on.")}
-    </header>
-
-    <article class="case__study" aria-labelledby="featured">
-      <p class="article__kicker">Case study</p>
-      <h2 id="featured">{f["title"]}</h2>
-      <p class="case__summary">{f["summary"]}</p>
-      <dl class="case__meta">{meta}</dl>
-
-      <figure class="case__hero">
-        <img class="art-dark" src="assets/tiles/{f["tile"]}.svg" alt="" width="400" height="400">
-        <img class="art-light" src="assets/tiles/light/{f["tile"]}.svg" alt="" width="400" height="400">
-        <figcaption>{PH.format("Hero image: a key screen or the product in use")}</figcaption>
-      </figure>
-
-      <section class="case__section">
-        <h3>The problem</h3>
-        <p>{before}</p>
-      </section>
-      <section class="case__section">
-        <h3>What I did</h3>
-        <p>{f["after"]}</p>
-        {ph_block("Your role and the key decisions you made, in two or three short paragraphs.")}
-      </section>
-{section("Process", "Research, mapping, design and testing: what you learned at each step. Add 2–4 images or diagrams with captions.")}{section("Outcome", "What changed after launch: measurable results where you can share them, or qualitative feedback from users.")}{section("Reflection", "What you would do differently, or what this project taught you.")}    </article>
-
-{grid(FEATURED)}  </main>'''
-    top = re.sub(r"<title>.*?</title>", "<title>Projects with Air India Ltd. — Harini</title>", top)
-    top = re.sub(r'<meta name="description" content="[^"]*">',
-                 '<meta name="description" content="Product design work at Air India Ltd.: one case study and brief notes on other projects.">', top)
-    return top + body + bottom
 
 
 def gist_page(p, top, bottom):
@@ -200,50 +149,6 @@ CASES = [
 ]
 
 
-def case_page(c, top, bottom):
-    order = [("air-india.html", "Projects with Air India Ltd.")] + [(f"project-{x['slug']}.html", x["title"]) for x in CASES]
-    i = [h for h, _ in order].index(f"project-{c['slug']}.html")
-    nxt = order[(i + 1) % len(order)]
-    meta = "".join(f'<div><dt>{k}</dt><dd>{v if v else PH.format("To add")}</dd></div>' for k, v in c["meta"])
-    section = lambda h, hint: f'''    <section class="case__section">
-      <h2>{h}</h2>
-      {ph_block(hint)}
-    </section>
-'''
-    body = f'''<main class="article case" id="article">
-    <a class="back-link" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the work</a>
-
-    <header class="case__head">
-      <p class="article__kicker">{c["tag"]}</p>
-      <h1>{c["title"]}</h1>
-      <p class="case__subtitle">{c["subtitle"]}</p>
-      <figure class="brand-banner brand-banner--logo"><img src="assets/logo-{c["logo"][0]}-banner.webp" width="1600" height="900" alt="{c["logo"][1]}"></figure>
-      <p class="case__summary">{c["summary"]}</p>
-      <dl class="case__meta">{meta}</dl>
-    </header>
-
-    <figure class="case__hero">
-      <img class="art-dark" src="assets/tiles/{c["tile"]}.svg" alt="" width="400" height="400">
-      <img class="art-light" src="assets/tiles/light/{c["tile"]}.svg" alt="" width="400" height="400">
-      <figcaption>{PH.format("Hero image: a key screen or the product in use")}</figcaption>
-    </figure>
-
-{section("The problem", "Who this is for, what was hard for them before, and why it matters.")}    <section class="case__section">
-      <h2>What I did</h2>
-      <p>{c["did"]}</p>
-      {ph_block("Your role and the key decisions you made, in two or three short paragraphs.")}
-    </section>
-{section("Process", "Research, mapping, design and testing: what you learned at each step. Add 2–4 images or diagrams with captions.")}{section("Outcome", "What changed, or where the project stands now: results, feedback or next steps.")}{section("Reflection", "What you would do differently, or what this project taught you.")}
-    <nav class="case__next" aria-label="Next project">
-      <span>Next project</span>
-      <a href="{nxt[0]}">{nxt[1]}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </nav>
-  </main>'''
-    top = re.sub(r"<title>.*?</title>", f"<title>{c['title']}: {c['subtitle']} — Harini</title>", top)
-    top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{c["summary"]}">', top)
-    return top + body + bottom
-
-
 def case_tile(c):
     t = c["tile"]
     return f'''          <li class="tile" style="--art: url(assets/tiles/{t}.svg); --art-light: url(assets/tiles/light/{t}.svg)">
@@ -257,6 +162,137 @@ def case_tile(c):
             </div>
           </li>
 '''
+
+# ---------------------------------------------------------------- layout --
+# Case-study layout: breadcrumb and a sticky section list on the left; a wide
+# hero, a large serif title and a row of project details; then sections, each
+# with a small label, a headline statement, a grey lede and supporting blocks.
+
+def ph(text):
+    return PH.format(text)
+
+
+def cols(items, n=3):
+    cells = "".join(f'<div><h3 class="cs-mini">{t}</h3><p>{d}</p></div>' for t, d in items)
+    return f'<div class="cs-cols cs-cols--{n}">{cells}</div>'
+
+
+def panel(tag, hint):
+    return (f'<figure class="cs-panel"><figcaption class="cs-tag">{tag}</figcaption>'
+            f'<div class="cs-panel__ph">{ph(hint)}</div></figure>')
+
+
+def pair(a, b):
+    return (f'<div class="cs-pair"><figure class="cs-panel cs-panel--tall"><div class="cs-panel__ph">{ph(a)}</div></figure>'
+            f'<figure class="cs-panel cs-panel--tall"><div class="cs-panel__ph">{ph(b)}</div></figure></div>')
+
+
+def side(rows):
+    out = ""
+    for img, title, text in rows:
+        out += (f'<div class="cs-side"><figure class="cs-panel cs-panel--tall"><div class="cs-panel__ph">{ph(img)}</div></figure>'
+                f'<div class="cs-side__text"><h3 class="cs-mini">{title}</h3><p>{text}</p></div></div>')
+    return out
+
+
+def quote(text):
+    return f'<blockquote class="cs-quote"><p>{text}</p></blockquote>'
+
+
+def section(sid, label, headline, lede, body=""):
+    return f'''      <section class="cs-sec" id="{sid}" aria-labelledby="{sid}-h">
+        <p class="cs-label">{label}</p>
+        <h2 id="{sid}-h">{headline}</h2>
+        <p class="cs-lede">{lede}</p>
+        {body}
+      </section>
+'''
+
+
+def default_sections(problem, solution, overview_q):
+    P = ph
+    return [
+        ("overview", "Overview", overview_q, P("One or two sentences: the team, the goal and the timeframe."),
+         cols([(P("Focus 1"), P("What this part of the work involved.")), (P("Focus 2"), P("What this part of the work involved.")), (P("Focus 3"), P("What this part of the work involved."))])
+         + f'<h3>{P("Problem: a one-line statement of the problem.")}</h3><p class="cs-body">{problem}</p>'
+         + panel("THE BEFORE STATE", "A diagram of how things worked before")),
+        ("solution", "Solution", P("Introducing the product, in one line"), solution,
+         pair("Key screen", "Key screen")),
+        ("flows", "Core Flows", P("The main things people can now do"), P("A short line framing the flows below."),
+         side([("Flow screen", P("Flow 1"), P("What it lets people do.")), ("Flow screen", P("Flow 2"), P("What it lets people do."))])),
+        ("research", "Research", P("What we learned about the people and the system"), P("How you researched: interviews, shadowing, data, field visits."),
+         panel("RESEARCH", "Photos, notes or a synthesis board")),
+        ("decisions", "Design Decisions", P("The most important decision, as a statement"), P("Why you made it, and what you traded off."),
+         panel("SYSTEMS MAP", "A map of the system or the information architecture")
+         + quote(P("A one-line trade-off or principle you held to."))),
+        ("outcome", "Outcome", P("What changed"), P("Results, adoption or feedback you can share."),
+         cols([(P("Metric"), P("What it measures")), (P("Metric"), P("What it measures")), (P("Metric"), P("What it measures"))])),
+        ("reflection", "Reflection", "What I learned", "",
+         cols([(P("A lesson."), P("What you would carry into the next project.")), (P("A lesson."), P("What you would do differently."))], n=2)),
+    ]
+
+
+def cs_page(top, bottom, *, title_tag, desc, crumbs, hero, kicker, title, meta, sections, tail):
+    toc = "".join(f'<li><a href="#{sid}">{label}</a></li>' for sid, label, *_ in sections)
+    crumb = " <span aria-hidden=\"true\">/</span> ".join(
+        f'<a href="{h}">{t}</a>' if h else f'<span aria-current="page">{t}</span>' for t, h in crumbs)
+    metas = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in meta)
+    secs = "".join(section(*x) for x in sections)
+    body = f'''<main class="cs" id="article">
+    <nav class="cs-crumb" aria-label="Breadcrumb"><svg aria-hidden="true"><use href="#arrow"/></svg>{crumb}</nav>
+    <nav class="cs-toc" aria-label="On this page"><ol>{toc}</ol></nav>
+    <div class="cs-main">
+      {hero}
+      <header class="cs-head">
+        <p class="cs-kicker">{kicker}</p>
+        <h1>{title}</h1>
+        <dl class="cs-meta">{metas}</dl>
+      </header>
+{secs}{tail}
+    </div>
+  </main>'''
+    top = re.sub(r"<title>.*?</title>", f"<title>{title_tag} — Harini</title>", top)
+    top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', top)
+    return top + body + bottom
+
+
+def gradient_hero(title, logo=None):
+    lg = (f'<img class="cs-hero__logo" src="assets/logos/{logo[0]}.webp" alt="{logo[1]}" height="160">' if logo else "")
+    return f'<figure class="cs-hero cs-hero--gradient"><span class="cs-hero__title">{title}</span>{lg}</figure>'
+
+
+def page(top, bottom):
+    f = next(p for p in PROJECTS if p["slug"] == FEATURED)
+    problem = ph(f["before"]) if f["before"].startswith("[") else f["before"]
+    hero = ('<figure class="cs-hero"><img src="assets/air-india.webp" width="800" height="450" '
+            'alt="Air India brand artwork: the Air India wordmark on a deep red and aubergine background with a gold window frame."></figure>')
+    return cs_page(top, bottom,
+        title_tag="Projects with Air India Ltd.", desc="Product design work at Air India Ltd.: a case study and other projects.",
+        crumbs=[("Work", "index.html#work"), ("Air India", None)],
+        hero=hero, kicker="Air India Ltd. · Case study", title=f["title"],
+        meta=[("Role", ph("To add")), ("Timeline", ph("To add")), ("Scope", "Product design · 0→1")],
+        sections=default_sections(problem, f["after"], ph("The question this project set out to answer")),
+        tail=grid(FEATURED).replace('<nav class="more"', '<nav class="more cs-more" id="featured-more"'))
+
+
+def case_page(c, top, bottom):
+    order = [("air-india.html", "Projects with Air India Ltd.")] + [(f"project-{x['slug']}.html", x["title"]) for x in CASES]
+    i = [h for h, _ in order].index(f"project-{c['slug']}.html")
+    nxt = order[(i + 1) % len(order)]
+    meta = [(k, v if v else ph("To add")) for k, v in c["meta"]]
+    tail = f'''      <nav class="case__next" aria-label="Next project">
+        <span>Next project</span>
+        <a href="{nxt[0]}">{nxt[1]}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>'''
+    return cs_page(top, bottom,
+        title_tag=f"{c['title']}: {c['subtitle']}", desc=c["summary"],
+        crumbs=[("Work", "index.html#work"), (c["title"], None)],
+        hero=gradient_hero(c["title"], (c["logo"][0], c["logo"][1].replace(" logo", ""))),
+        kicker=c["tag"], title=c["subtitle"][0].upper() + c["subtitle"][1:],
+        meta=meta,
+        sections=default_sections(ph("Who this is for, and what was hard for them before."), c["did"], ph("The question this project set out to answer")),
+        tail=tail)
+
 
 
 TILE = '''          <li class="tile" style="--art: url(assets/tiles/sampangi.svg); --art-light: url(assets/tiles/light/sampangi.svg)">
