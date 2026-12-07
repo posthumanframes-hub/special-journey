@@ -245,10 +245,10 @@ def case_page(c, top, bottom):
 
 
 def case_tile(c):
-    art = f"assets/logo-{c['logo'][0]}-square.webp"
-    return f'''          <li class="tile" style="--art: url({art}); --art-light: url({art})">
+    t = c["tile"]
+    return f'''          <li class="tile" style="--art: url(assets/tiles/{t}.svg); --art-light: url(assets/tiles/light/{t}.svg)">
             <div class="tile__inner">
-              <div class="tile__face tile__front"><img class="art-dark" src="{art}" alt="" width="400" height="400"><img class="art-light" src="{art}" alt="" width="400" height="400"></div>
+              <div class="tile__face tile__front"><img class="art-dark" src="assets/tiles/{t}.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/{t}.svg" alt="" width="400" height="400"></div>
               <div class="tile__face tile__back">
                 <h3 class="tile__title">{c["title"]}</h3>
                 <p class="tile__desc">{c["tile_desc"]}</p>
@@ -259,9 +259,9 @@ def case_tile(c):
 '''
 
 
-TILE = '''          <li class="tile" style="--art: url(assets/air-india-square.webp); --art-light: url(assets/air-india-square.webp)">
+TILE = '''          <li class="tile" style="--art: url(assets/tiles/sampangi.svg); --art-light: url(assets/tiles/light/sampangi.svg)">
             <div class="tile__inner">
-              <div class="tile__face tile__front"><img class="art-dark" src="assets/air-india-square.webp" alt="" width="400" height="400"><img class="art-light" src="assets/air-india-square.webp" alt="" width="400" height="400"></div>
+              <div class="tile__face tile__front"><img class="art-dark" src="assets/tiles/sampangi.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/sampangi.svg" alt="" width="400" height="400"></div>
               <div class="tile__face tile__back">
                 <h3 class="tile__title">Projects with Air India Ltd.</h3>
                 <p class="tile__desc">Airline operations, finance and fraud: one case study, three in brief.</p>

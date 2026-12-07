@@ -462,3 +462,26 @@
   kick();                       // draw every tile's resting cloud on load
   window.addEventListener('load', reset);
 })();
+
+// "Worked with" carousel: a slow, continuous strip of logos. The list is
+// repeated (hidden from screen readers) so it loops seamlessly. It pauses on
+// hover or focus and has a Pause button; with reduced motion it is a static row.
+(() => {
+  const box = document.querySelector('.clients');
+  if (!box) return;
+  const track = box.querySelector('.clients__track');
+  const btn = box.querySelector('.clients__toggle');
+  const originals = [...track.children];
+  for (let r = 0; r < 3; r++) originals.forEach((li) => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelector('img').alt = '';
+    track.appendChild(c);
+  });
+  box.style.setProperty('--sets', 4);
+  btn.addEventListener('click', () => {
+    const paused = box.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.textContent = paused ? 'Play' : 'Pause';
+  });
+})();

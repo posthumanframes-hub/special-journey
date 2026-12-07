@@ -1379,3 +1379,52 @@ html:not(.js) .tile:focus-within .tile__back {
 .case__subtitle { margin-top: .4rem; font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.35 var(--serif); font-style: italic; color: var(--accent); }
 .brand-banner--logo { aspect-ratio: 16 / 7; background: #fff; border: 1px solid var(--divider); }
 .brand-banner--logo img { object-fit: contain; }
+
+/* =====================================================================
+   "Worked with" carousel, between the landing screen and Work
+   ===================================================================== */
+.clients {
+  position: relative;
+  margin-top: clamp(40px, 8vh, 96px);
+  padding: clamp(24px, 4vh, 36px) 0;
+  border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(16px, 3vw, 40px);
+}
+.clients__title {
+  font: 500 .74rem/1.3 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--accent);
+  white-space: nowrap;
+}
+.clients__viewport {
+  overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.clients__track {
+  display: flex; gap: clamp(28px, 4vw, 56px); width: max-content;
+  list-style: none; padding: 0; margin: 0;
+  animation: clients-scroll 36s linear infinite;
+}
+.clients__track li { flex: none; }
+.clients__track img {
+  height: 56px; width: auto; display: block;
+  border-radius: 8px; box-shadow: 0 0 0 1px var(--divider);
+}
+@keyframes clients-scroll { to { transform: translateX(calc(-100% / var(--sets, 4) - clamp(28px, 4vw, 56px) / var(--sets, 4))); } }
+.clients:hover .clients__track, .clients:focus-within .clients__track, .clients.is-paused .clients__track { animation-play-state: paused; }
+.clients__toggle {
+  min-height: 44px; padding: 0 .9rem; border-radius: 999px;
+  border: 1px solid rgb(var(--orbit) / .5); background: none; color: var(--text);
+  font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+}
+.clients__toggle:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 640px) {
+  .clients { grid-template-columns: 1fr auto; row-gap: 14px; }
+  .clients__viewport { grid-column: 1 / -1; grid-row: 2; }
+  .clients__track img { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .clients__track [aria-hidden="true"] { display: none; }
+  .clients__toggle { display: none; }
+  .clients__viewport { -webkit-mask-image: none; mask-image: none; }
+}
