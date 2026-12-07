@@ -1344,3 +1344,36 @@ html:not(.js) .tile:focus-within .tile__back {
 .more a svg { grid-column: 2; grid-row: 1 / span 2; width: 20px; height: 12px; color: var(--accent); transition: translate 200ms var(--ease); }
 .more a:hover .more__title { color: var(--accent); }
 .more a:hover svg { translate: 4px 0; }
+
+/* Air India brand banner */
+.brand-banner { margin: 1.4rem 0 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; }
+.brand-banner img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 2 x 2 project grid */
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.more li + li { border-top: 0; }
+.more .pcard {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px;
+  height: 100%; padding: 16px; min-height: 0; border-radius: 10px;
+  border: 1px solid var(--divider); background: color-mix(in srgb, var(--accent) 4%, transparent);
+  color: var(--heading); text-decoration: none;
+  transition: border-color 200ms, background-color 200ms, translate 200ms var(--ease);
+}
+.more .pcard:hover { border-color: rgb(var(--orbit) / .7); background: color-mix(in srgb, var(--accent) 9%, transparent); translate: 0 -2px; }
+.more .pcard[aria-current="page"] { border-color: var(--accent); }
+.more .pcard__tile { grid-column: 1; grid-row: 1 / span 3; width: 52px; aspect-ratio: 1; border-radius: 7px; overflow: hidden; box-shadow: 0 0 0 1px rgb(21 18 28 / .25); }
+.more .pcard__tile img { width: 100%; height: 100%; }
+.more .pcard__tile .art-light { display: none; }
+:root:not([data-theme="dark"]) .pcard__tile .art-light { display: block; }
+:root:not([data-theme="dark"]) .pcard__tile .art-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pcard__tile .art-light { display: none; }
+  :root:not([data-theme="light"]) .pcard__tile .art-dark { display: block; }
+}
+.more .pcard__tag { grid-column: 2; font: 500 .64rem/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted-text); }
+.more .pcard__title { grid-column: 2; margin-top: .3rem; font: 400 1.1rem/1.25 var(--serif); }
+.more .pcard__go { grid-column: 2; justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: .45em; margin-top: .7rem; font: 500 .78rem/1 var(--sans); color: var(--accent); }
+.more .pcard__go svg { width: 16px; height: 10px; grid-column: auto; grid-row: auto; }
+.more .pcard[aria-current="page"] .pcard__go svg { display: none; }
+@media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
+.case__subtitle { margin-top: .4rem; font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.35 var(--serif); font-style: italic; color: var(--accent); }

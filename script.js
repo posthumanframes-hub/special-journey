@@ -345,7 +345,8 @@
   const prepare = (it) => {
     const w = it.front.clientWidth;
     if (!w) return false;
-    const n = w < 200 ? 56 : w < 300 ? 72 : 90;
+    const dense = it.tile.querySelector('.tile__front img[src*="air-india"]');   // a wordmark needs finer dots
+    const n = dense ? 130 : w < 200 ? 56 : w < 300 ? 72 : 90;
     if (it.size !== w || it.n !== n || !it.pts) {
       const img = visibleArt(it.tile);
       if (!img || !img.complete || !img.naturalWidth) return false;

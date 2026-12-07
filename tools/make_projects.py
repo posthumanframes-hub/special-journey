@@ -68,6 +68,28 @@ def ph_block(text):
     return f'<div class="ph-block" role="note"><span class="ph-block__tag">Placeholder</span>{text}</div>'
 
 
+def grid(current):
+    """2 x 2 grid of every Air India project; the current one is marked."""
+    cards = []
+    for p in PROJECTS:
+        href = "air-india.html#featured" if p["slug"] == FEATURED else f"air-india-{p['slug']}.html"
+        tag = "Case study" if p["slug"] == FEATURED else p["tag"]
+        cur = ' aria-current="page"' if p["slug"] == current else ""
+        cards.append(f'''        <li><a class="pcard" href="{href}"{cur}>
+          <span class="pcard__tile" aria-hidden="true"><img class="art-dark" src="assets/tiles/{p["tile"]}.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/{p["tile"]}.svg" alt="" width="400" height="400"></span>
+          <span class="pcard__tag">{tag}</span>
+          <span class="pcard__title">{p["title"]}</span>
+          <span class="pcard__go">{"You are here" if cur else "Open"}<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>''')
+    return f'''    <nav class="more" aria-labelledby="more">
+      <h2 id="more">Projects at Air India</h2>
+      <ul class="pgrid" role="list">
+{chr(10).join(cards)}
+      </ul>
+    </nav>
+'''
+
+
 def page(top, bottom):
     f = next(p for p in PROJECTS if p["slug"] == FEATURED)
     others = [p for p in PROJECTS if p["slug"] != FEATURED]
@@ -85,6 +107,7 @@ def page(top, bottom):
     <header class="case__head">
       <p class="article__kicker">Work · Air India Ltd.</p>
       <h1>Projects with Air India Ltd.</h1>
+      <figure class="brand-banner"><img src="assets/air-india.webp" width="800" height="450" alt="Air India brand artwork: the Air India wordmark on a deep red and aubergine background with a gold window frame."></figure>
       {ph_block("A two-line introduction: your role at Air India, the years, and the kind of problems you worked on.")}
     </header>
 
@@ -111,13 +134,7 @@ def page(top, bottom):
       </section>
 {section("Process", "Research, mapping, design and testing: what you learned at each step. Add 2–4 images or diagrams with captions.")}{section("Outcome", "What changed after launch: measurable results where you can share them, or qualitative feedback from users.")}{section("Reflection", "What you would do differently, or what this project taught you.")}    </article>
 
-    <nav class="more" aria-labelledby="more">
-      <h2 id="more">More projects at Air India</h2>
-      <ul role="list">
-{links}
-      </ul>
-    </nav>
-  </main>'''
+{grid(FEATURED)}  </main>'''
     top = re.sub(r"<title>.*?</title>", "<title>Projects with Air India Ltd. — Harini</title>", top)
     top = re.sub(r'<meta name="description" content="[^"]*">',
                  '<meta name="description" content="Product design work at Air India Ltd.: one case study and brief notes on other projects.">', top)
@@ -148,22 +165,100 @@ def gist_page(p, top, bottom):
       {ph_block("Optional: one or two images, and a line on the outcome.")}
     </section>
 
-    <nav class="more" aria-labelledby="more">
-      <h2 id="more">More projects at Air India</h2>
-      <ul role="list">
-        <li><a href="air-india.html#featured"><span class="more__tag">Case study</span><span class="more__title">{f["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
-{rest}
-      </ul>
-    </nav>
-  </main>'''
+{grid(p["slug"])}  </main>'''
     top = re.sub(r"<title>.*?</title>", f"<title>{p['title']} — Harini</title>", top)
     top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{p["summary"]}">', top)
     return top + body + bottom
 
 
-TILE = '''          <li class="tile" style="--art: url(assets/tiles/sampangi.svg); --art-light: url(assets/tiles/light/sampangi.svg)">
+# Other Work projects: each gets a tile and its own placeholder case-study page.
+CASES = [
+    {
+        "slug": "helio-know",
+        "tile": "nakshatra",
+        "title": "Helio-Know",
+        "subtitle": "Semantic science discovery tool",
+        "tile_desc": "A semantic discovery tool for heliophysics researchers, with NASA JPL.",
+        "tag": "NSF-supported · Ongoing",
+        "summary": "A semantic science discovery tool that helps heliophysics researchers work at the frontier of science discovery.",
+        "meta": [("Role", "UIX / information design"), ("Team", "Gracia and me"), ("Collaborator", "Ryan, JPL, NASA"), ("Supported by", "National Science Foundation (NSF), USA")],
+        "did": "As a team of UIX and information designers, Gracia and I are working together to bring this tool to life, in collaboration with Ryan from JPL, NASA, to empower heliophysics researchers at the frontier of science discovery. The project is supported by the National Science Foundation (NSF), USA.",
+    },
+    {
+        "slug": "ikshana",
+        "tile": "thamarai",
+        "title": "Ikshana",
+        "subtitle": "Smart garment for women’s health",
+        "tile_desc": "Digital experience for at-home pelvic floor re-education with EMG biofeedback.",
+        "tag": "With the Indian Institute of Science",
+        "summary": "Digital experience design for a smart garment that supports at-home pelvic floor re-education using EMG biofeedback.",
+        "meta": [("Role", None), ("Team", None), ("Collaborator", "Indian Institute of Science"), ("Timeline", None)],
+        "did": "I designed the digital experience for at-home pelvic floor re-education using EMG biofeedback, working with the Indian Institute of Science.",
+    },
+]
+
+
+def case_page(c, top, bottom):
+    order = [("air-india.html", "Projects with Air India Ltd.")] + [(f"project-{x['slug']}.html", x["title"]) for x in CASES]
+    i = [h for h, _ in order].index(f"project-{c['slug']}.html")
+    nxt = order[(i + 1) % len(order)]
+    meta = "".join(f'<div><dt>{k}</dt><dd>{v if v else PH.format("To add")}</dd></div>' for k, v in c["meta"])
+    section = lambda h, hint: f'''    <section class="case__section">
+      <h2>{h}</h2>
+      {ph_block(hint)}
+    </section>
+'''
+    body = f'''<main class="article case" id="article">
+    <a class="back-link" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the work</a>
+
+    <header class="case__head">
+      <p class="article__kicker">{c["tag"]}</p>
+      <h1>{c["title"]}</h1>
+      <p class="case__subtitle">{c["subtitle"]}</p>
+      <p class="case__summary">{c["summary"]}</p>
+      <dl class="case__meta">{meta}</dl>
+    </header>
+
+    <figure class="case__hero">
+      <img class="art-dark" src="assets/tiles/{c["tile"]}.svg" alt="" width="400" height="400">
+      <img class="art-light" src="assets/tiles/light/{c["tile"]}.svg" alt="" width="400" height="400">
+      <figcaption>{PH.format("Hero image: a key screen or the product in use")}</figcaption>
+    </figure>
+
+{section("The problem", "Who this is for, what was hard for them before, and why it matters.")}    <section class="case__section">
+      <h2>What I did</h2>
+      <p>{c["did"]}</p>
+      {ph_block("Your role and the key decisions you made, in two or three short paragraphs.")}
+    </section>
+{section("Process", "Research, mapping, design and testing: what you learned at each step. Add 2–4 images or diagrams with captions.")}{section("Outcome", "What changed, or where the project stands now: results, feedback or next steps.")}{section("Reflection", "What you would do differently, or what this project taught you.")}
+    <nav class="case__next" aria-label="Next project">
+      <span>Next project</span>
+      <a href="{nxt[0]}">{nxt[1]}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </main>'''
+    top = re.sub(r"<title>.*?</title>", f"<title>{c['title']}: {c['subtitle']} — Harini</title>", top)
+    top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{c["summary"]}">', top)
+    return top + body + bottom
+
+
+def case_tile(c):
+    t = c["tile"]
+    return f'''          <li class="tile" style="--art: url(assets/tiles/{t}.svg); --art-light: url(assets/tiles/light/{t}.svg)">
             <div class="tile__inner">
-              <div class="tile__face tile__front"><img class="art-dark" src="assets/tiles/sampangi.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/sampangi.svg" alt="" width="400" height="400"></div>
+              <div class="tile__face tile__front"><img class="art-dark" src="assets/tiles/{t}.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/{t}.svg" alt="" width="400" height="400"></div>
+              <div class="tile__face tile__back">
+                <h3 class="tile__title">{c["title"]}</h3>
+                <p class="tile__desc">{c["tile_desc"]}</p>
+                <a class="tile__link" href="project-{c["slug"]}.html"><span class="sr-only">View project: {c["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </li>
+'''
+
+
+TILE = '''          <li class="tile" style="--art: url(assets/air-india-square.webp); --art-light: url(assets/air-india-square.webp)">
+            <div class="tile__inner">
+              <div class="tile__face tile__front"><img class="art-dark" src="assets/air-india-square.webp" alt="" width="400" height="400"><img class="art-light" src="assets/air-india-square.webp" alt="" width="400" height="400"></div>
               <div class="tile__face tile__back">
                 <h3 class="tile__title">Projects with Air India Ltd.</h3>
                 <p class="tile__desc">Airline operations, finance and fraud: one case study, three in brief.</p>
@@ -188,6 +283,9 @@ if __name__ == "__main__":
     idx = (ROOT / "index.html").read_text()
     start = idx.index('<ul class="tiles tiles--work" role="list">\n') + len('<ul class="tiles tiles--work" role="list">\n')
     end = idx.index("        </ul>", start)
-    idx = idx[:start] + TILE + idx[end:]
+    idx = idx[:start] + TILE + "".join(case_tile(c) for c in CASES) + idx[end:]
     (ROOT / "index.html").write_text(idx)
-    print("Work now has a single Air India tile")
+    for c in CASES:
+        (ROOT / f"project-{c['slug']}.html").write_text(case_page(c, top, bottom))
+        print("wrote", f"project-{c['slug']}.html")
+    print("Work tiles: Air India +", ", ".join(c["title"] for c in CASES))
