@@ -474,7 +474,8 @@
   for (let r = 0; r < 3; r++) originals.forEach((li) => {
     const c = li.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
-    c.querySelector('img').alt = '';
+    const im = c.querySelector('img'); if (im) im.alt = '';
+    const tx = c.querySelector('[role="img"]'); if (tx) { tx.removeAttribute('role'); tx.removeAttribute('aria-label'); }
     track.appendChild(c);
   });
   box.style.setProperty('--sets', 4);
