@@ -1438,3 +1438,52 @@ html:not(.js) .tile:focus-within .tile__back {
 .client-text strong { font: 600 1.15rem/1 var(--sans); letter-spacing: .08em; }
 .client-text span { margin-top: 4px; font: 400 .66rem/1 var(--sans); letter-spacing: .02em; color: #574D63; }
 @media (max-width: 640px) { .client-text { height: 44px; padding: 0 12px; } .client-text strong { font-size: 1rem; } .client-text span { font-size: .58rem; } }
+
+/* =====================================================================
+   Spacing system (after fevendebela.com): 1280px content width, a slim
+   64px header, an 82vh opening screen, a compact logo row, and an even
+   96px / 48px vertical rhythm between sections.
+   ===================================================================== */
+:root {
+  --gutter: max(16px, min(4vw, 32px), calc((100vw - 1280px) / 2));
+  --section-y: clamp(48px, 7vw, 96px);
+  --head-gap: clamp(32px, 4.5vw, 64px);
+}
+body { line-height: 1.6; }
+
+/* header: 64px bar */
+.site-header { padding-top: 12px; padding-bottom: 12px; min-height: 64px; }
+.site-header.is-stuck { padding-top: 12px; padding-bottom: 12px; }
+
+/* opening screen: 82% of the viewport, content from 80px down */
+.intro { min-height: calc(82svh - 64px); padding-top: clamp(32px, 6vw, 80px); padding-bottom: 8px; }
+@media (max-width: 1080px) { .intro { min-height: calc(82svh - 64px); padding-top: clamp(32px, 9vw, 64px); } }
+
+/* logo row: compact and quiet, label centred above */
+.clients {
+  margin-top: 0; padding: 0 0 24px;
+  border: 0;
+  grid-template-columns: 1fr; row-gap: 14px; justify-items: center;
+}
+.clients__title { font-size: .72rem; letter-spacing: .24em; color: var(--muted-text); }
+.clients__viewport { width: 100%; }
+.clients__track { gap: clamp(32px, 4.5vw, 64px); }
+.clients__track img { height: 40px; }
+@media (max-width: 640px) { .clients__track img { height: 32px; } }
+
+/* sections: even vertical rhythm */
+.mural { margin-top: 0; padding-top: var(--section-y); padding-bottom: var(--section-y); gap: calc(var(--section-y) * 2); }
+.group__head { margin-bottom: var(--head-gap); }
+.group__head h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); }
+
+/* readable measure for running text */
+.site-footer p, .article__section p, .case__section p, .case__summary, .gist p { max-width: 36rem; }
+.article__section p, .case__section p { line-height: 1.65; }
+
+/* footer: 64px / 48px padding */
+.site-footer { margin-top: 0; padding: clamp(48px, 4.5vw, 64px) var(--gutter); }
+
+/* inner pages: same top spacing and section rhythm */
+.article { padding-top: clamp(32px, 6vw, 80px); padding-bottom: var(--section-y); }
+.article__section, .case__section { margin-top: var(--section-y); }
+.article__section { padding-top: calc(var(--section-y) * .5); }
