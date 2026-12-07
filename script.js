@@ -281,14 +281,15 @@
   });
 })();
 
-// Point cloud on approach: as the cursor nears a tile, its surface breaks
-// into a cloud of dots sampled from its own artwork; it re-assembles as the
-// cursor moves away. On touch, a tap gives a brief scatter. Off with reduced
-// motion; the solid tile is always what shows at rest.
+// Point-cloud tiles: every tile is drawn as a cloud of dots sampled from its
+// own artwork. At rest the cloud is still and holds the motif; as the cursor
+// nears, the dots loosen and drift, then settle back. On touch, a tap gives a
+// brief scatter. With reduced motion the still cloud shows, without movement.
 (() => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const RANGE = 150;                 // px from the tile edge where it starts to loosen
+  const REST = 0.15;                 // how loose the cloud is when nothing is near
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const cache = new Map();           // image src -> sampled points
 
@@ -326,7 +327,8 @@
     canvas.className = 'tile__cloud';
     canvas.setAttribute('aria-hidden', 'true');
     front.appendChild(canvas);
-    return { tile, front, canvas, ctx: canvas.getContext('2d'), d: 0, target: 0, burst: 0, pts: null, size: 0, n: 0 };
+    front.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.addEventListener('load', () => kick()); });
+    return { tile, front, canvas, ctx: canvas.getContext('2d'), d: REST, target: REST, burst: 0, pts: null, size: 0, n: 0 };
   });
 
   let mx = -1e4, my = -1e4, running = false, broken = false;
@@ -358,8 +360,8 @@
     for (const p of pts) {
       let x = p.u * S, y = p.v * S;
       const depth = 0.55 + 0.45 * (p.z + 1) / 2;
-      x += (p.dx * spread * depth) + Math.sin(t / 900 + p.ph) * 1.6 * dpr * d;
-      y += (p.dy * spread * depth) + Math.cos(t / 1100 + p.ph) * 1.6 * dpr * d;
+      x += (p.dx * spread * depth) + Math.sin(t / 900 + p.ph) * 1.6 * dpr * Math.max(0, d - REST);
+      y += (p.dy * spread * depth) + Math.cos(t / 1100 + p.ph) * 1.6 * dpr * Math.max(0, d - REST);
       const ax = x - cxp, ay = y - cyp, dist = Math.hypot(ax, ay) || 1;
       const push = d * d * Math.max(0, 1 - dist / (S * 0.5)) * S * 0.07;
       x += (ax / dist) * push; y += (ay / dist) * push;
@@ -374,17 +376,16 @@
     let any = false;
     for (const it of items) {
       // target from proximity (fine pointers), plus any touch burst
-      it.d += ((Math.max(it.target, it.burst)) - it.d) * 0.14;
+      const goal = Math.max(it.target, it.burst, REST);
       it.burst *= 0.9;
-      if (it.d < 0.004 && it.target === 0 && it.burst < 0.004) {
-        if (it.tile.classList.contains('is-cloud')) { it.tile.classList.remove('is-cloud'); it.ctx.setTransform(1, 0, 0, 1, 0, 0); it.ctx.clearRect(0, 0, it.canvas.width, it.canvas.height); }
-        it.d = 0; continue;
-      }
-      any = true;
-      if (!prepare(it)) continue;
+      const settled = Math.abs(goal - it.d) < 0.003 && goal === REST;
+      it.d = settled ? REST : it.d + (goal - it.d) * 0.14;
+      if (!prepare(it)) continue;                  // artwork not loaded yet: redrawn on its load event
       it.tile.classList.add('is-cloud');
-      it.tile.style.setProperty('--cloud', Math.min(1, it.d / 0.12).toFixed(3));
-      draw(it, t);
+      if (it.drawn && settled) continue;           // still cloud already on screen
+      draw(it, settled ? 0 : t);
+      it.drawn = settled;
+      if (!settled) any = true;
     }
     running = any;
     if (any) requestAnimationFrame(tick);
@@ -420,8 +421,10 @@
   });
 
   // theme changes swap the artwork, so re-sample
-  const reset = () => items.forEach((it) => { it.pts = null; });
+  const reset = () => { items.forEach((it) => { it.pts = null; it.drawn = false; }); kick(); };
   new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reset);
   window.addEventListener('resize', reset);
+  kick();                       // draw every tile's resting cloud on load
+  window.addEventListener('load', reset);
 })();

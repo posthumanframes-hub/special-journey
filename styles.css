@@ -1189,7 +1189,6 @@ html.seen .scroll-cue::after { animation: none; }
 /* Point cloud on approach: the canvas draws dots over the face; the solid
    artwork fades out underneath as the cloud takes over. */
 .tile__cloud { position: absolute; inset: -25%; width: 150%; height: 150%; pointer-events: none; }
-.tile.is-cloud .tile__front img { opacity: calc(1 - var(--cloud, 0)); }
+.tile.is-cloud .tile__front img { opacity: 0; }
 .tile.is-cloud .tile__front { overflow: visible; box-shadow: none; }
-.tile.is-cloud .tile__front::before, .tile.is-cloud .tile__front::after { opacity: calc(1 - var(--cloud, 0)); }
-@media (prefers-reduced-motion: reduce) { .tile__cloud { display: none; } }
+.tile.is-cloud .tile__front::before, .tile.is-cloud .tile__front::after { opacity: 0; }
