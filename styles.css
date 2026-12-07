@@ -1228,3 +1228,104 @@ html:not(.js) .tile:focus-within .tile__back {
   .tile__back, .tile.is-active .tile__back { transition: opacity 160ms linear; }
   .tile__back > *, .tile:not(.is-active) .tile__back > * { translate: none; }
 }
+
+/* =====================================================================
+   Project pages (placeholder case-study layout)
+   ===================================================================== */
+.case__head { margin: clamp(28px, 6vh, 64px) 0 clamp(28px, 5vh, 48px); }
+.case h1 {
+  margin-top: .6rem;
+  font: 400 clamp(2.2rem, 4.6vw, 3.4rem)/1.1 var(--serif); letter-spacing: -.015em;
+  color: var(--heading);
+}
+.case__summary { margin-top: 1.2rem; max-width: 46ch; font: 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.55 var(--sans); color: var(--text); }
+.case__meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 24px;
+  margin: clamp(24px, 4vh, 36px) 0 0; padding-top: 18px; border-top: 1px solid var(--divider);
+}
+.case__meta dt { font: 500 .7rem/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.case__meta dd { margin: .35rem 0 0; font-size: .95rem; color: var(--text); }
+
+.case__hero {
+  margin: 0; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; position: relative;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border: 1px dashed rgb(var(--orbit) / .55);
+}
+.case__hero img { width: min(34%, 220px); height: auto; border-radius: 8px; opacity: .9; }
+.case__hero .art-light { display: none; }
+:root:not([data-theme="dark"]) .case__hero .art-light { display: block; }
+:root:not([data-theme="dark"]) .case__hero .art-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .case__hero .art-light { display: none; }
+  :root:not([data-theme="light"]) .case__hero .art-dark { display: block; }
+}
+.case__hero figcaption { position: absolute; left: 14px; bottom: 12px; font-size: .8rem; }
+
+.case__section { margin-top: clamp(32px, 6vh, 56px); }
+.case__section h2 { font: 400 clamp(1.4rem, 2.2vw, 1.8rem)/1.2 var(--serif); color: var(--heading); margin-bottom: .9rem; }
+.case__section p { max-width: 62ch; font-size: 1.02rem; line-height: 1.75; color: var(--text); }
+.case__section p + .ph-block { margin-top: 1rem; }
+
+/* placeholders: easy to spot, easy to replace */
+.ph { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--muted-text); border-radius: 4px; padding: 0 .3em; font-style: italic; }
+.ph-block {
+  max-width: 62ch; padding: 16px 18px; border-radius: 8px;
+  border: 1px dashed rgb(var(--orbit) / .6);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  font-size: .95rem; line-height: 1.6; color: var(--muted-text);
+}
+.ph-block__tag {
+  display: block; margin-bottom: .35rem;
+  font: 500 .66rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+}
+
+.case__next {
+  display: flex; flex-direction: column; gap: .5rem;
+  margin-top: clamp(48px, 9vh, 88px); padding-top: 24px; border-top: 1px solid var(--divider);
+}
+.case__next span { font: 500 .7rem/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.case__next a {
+  display: inline-flex; align-items: center; gap: .6em; align-self: flex-start; min-height: 44px;
+  font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.2 var(--serif); color: var(--heading);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px;
+}
+.case__next svg { width: 20px; height: 12px; color: var(--accent); flex: none; }
+
+/* Work now holds four projects: trim the cluster's empty bottom row */
+.tiles--work:not(:has(> :nth-child(5))) { --h: 11; }
+@container mural (width < 900px) { .tiles--work:not(:has(> :nth-child(5))) { --h: 11; } }
+@container mural (width < 560px) { .tiles--work:not(:has(> :nth-child(5))) { --h: 16; } }
+
+/* Air India page: one case study, then gists */
+.case__head .ph-block { margin-top: 1.2rem; }
+.case__study { margin-top: clamp(32px, 6vh, 56px); padding-top: clamp(28px, 5vh, 44px); border-top: 1px solid var(--divider); }
+.case__study > h2 { margin-top: .5rem; font: 400 clamp(1.8rem, 3.4vw, 2.6rem)/1.15 var(--serif); letter-spacing: -.01em; color: var(--heading); }
+.case__study .case__hero { margin-top: clamp(24px, 4vh, 36px); }
+.case__section h3 { font: 400 clamp(1.25rem, 2vw, 1.55rem)/1.25 var(--serif); color: var(--heading); margin-bottom: .8rem; }
+
+.gists { margin-top: clamp(48px, 9vh, 88px); padding-top: clamp(28px, 5vh, 44px); border-top: 1px solid var(--divider); }
+.gists > h2 { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.2 var(--serif); color: var(--heading); }
+.gists ul { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 28px; }
+.gist { display: flex; gap: 20px; align-items: flex-start; }
+.gist__tile { flex: none; width: 64px; aspect-ratio: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(21 18 28 / .3), 0 8px 16px -8px var(--cast-2); }
+.gist__tile img { width: 100%; height: 100%; }
+.gist__tile .art-light { display: none; }
+:root:not([data-theme="dark"]) .gist__tile .art-light { display: block; }
+:root:not([data-theme="dark"]) .gist__tile .art-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gist__tile .art-light { display: none; }
+  :root:not([data-theme="light"]) .gist__tile .art-dark { display: block; }
+}
+.gist__tag { font: 500 .68rem/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.gist h3 { margin: .3rem 0 .5rem; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+.gist p { max-width: 58ch; font-size: .96rem; line-height: 1.65; color: var(--text); }
+.gist p + p { margin-top: .35rem; }
+.gist strong { font-weight: 600; color: var(--heading); }
+@media (max-width: 480px) { .gist__tile { width: 48px; } .gist { gap: 14px; } }
+
+/* Work holds a single tile: a large one, no empty rows */
+.tiles--work:not(:has(> :nth-child(2))) { --h: 8; }
+.tiles--work:not(:has(> :nth-child(2))) > :nth-child(1) { --y: 0; }
+@container mural (width < 900px) { .tiles--work:not(:has(> :nth-child(2))) { --h: 8; } .tiles--work:not(:has(> :nth-child(2))) > :nth-child(1) { --y: 0; } }
+@container mural (width < 560px) { .tiles--work:not(:has(> :nth-child(2))) { --h: 8; } .tiles--work:not(:has(> :nth-child(2))) > :nth-child(1) { --y: 0; } }
