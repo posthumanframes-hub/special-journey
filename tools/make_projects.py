@@ -176,6 +176,7 @@ CASES = [
     {
         "slug": "helio-know",
         "tile": "nakshatra",
+        "logo": ("nasa-jpl", "NASA Jet Propulsion Laboratory (JPL) logo"),
         "title": "Helio-Know",
         "subtitle": "Semantic science discovery tool",
         "tile_desc": "A semantic discovery tool for heliophysics researchers, with NASA JPL.",
@@ -187,6 +188,7 @@ CASES = [
     {
         "slug": "ikshana",
         "tile": "thamarai",
+        "logo": ("dm-iisc", "Department of Design and Manufacturing (DM), Indian Institute of Science (IISc) logo"),
         "title": "Ikshana",
         "subtitle": "Smart garment for women’s health",
         "tile_desc": "Digital experience for at-home pelvic floor re-education with EMG biofeedback.",
@@ -215,6 +217,7 @@ def case_page(c, top, bottom):
       <p class="article__kicker">{c["tag"]}</p>
       <h1>{c["title"]}</h1>
       <p class="case__subtitle">{c["subtitle"]}</p>
+      <figure class="brand-banner brand-banner--logo"><img src="assets/logo-{c["logo"][0]}-banner.webp" width="1600" height="900" alt="{c["logo"][1]}"></figure>
       <p class="case__summary">{c["summary"]}</p>
       <dl class="case__meta">{meta}</dl>
     </header>
@@ -242,10 +245,10 @@ def case_page(c, top, bottom):
 
 
 def case_tile(c):
-    t = c["tile"]
-    return f'''          <li class="tile" style="--art: url(assets/tiles/{t}.svg); --art-light: url(assets/tiles/light/{t}.svg)">
+    art = f"assets/logo-{c['logo'][0]}-square.webp"
+    return f'''          <li class="tile" style="--art: url({art}); --art-light: url({art})">
             <div class="tile__inner">
-              <div class="tile__face tile__front"><img class="art-dark" src="assets/tiles/{t}.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/{t}.svg" alt="" width="400" height="400"></div>
+              <div class="tile__face tile__front"><img class="art-dark" src="{art}" alt="" width="400" height="400"><img class="art-light" src="{art}" alt="" width="400" height="400"></div>
               <div class="tile__face tile__back">
                 <h3 class="tile__title">{c["title"]}</h3>
                 <p class="tile__desc">{c["tile_desc"]}</p>

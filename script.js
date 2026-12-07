@@ -305,9 +305,11 @@
     g.drawImage(img, 0, 0, n, n);
     const data = g.getImageData(0, 0, n, n).data;   // throws if the image taints the canvas
     const pts = [];
+    const dropWhite = /logo-/.test(key);
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const i = (y * n + x) * 4;
       if (data[i + 3] < 40) continue;
+      if (dropWhite && data[i] > 232 && data[i + 1] > 232 && data[i + 2] > 232) continue;   // logos float without their white card
       const a = Math.random() * Math.PI * 2;
       pts.push({
         u: (x + 0.5) / n, v: (y + 0.5) / n,
@@ -345,7 +347,7 @@
   const prepare = (it) => {
     const w = it.front.clientWidth;
     if (!w) return false;
-    const dense = it.tile.querySelector('.tile__front img[src*="air-india"]');   // a wordmark needs finer dots
+    const dense = it.tile.querySelector('.tile__front img[src*="air-india"], .tile__front img[src*="logo-"]');   // logos need finer dots
     const n = dense ? 130 : w < 200 ? 56 : w < 300 ? 72 : 90;
     if (it.size !== w || it.n !== n || !it.pts) {
       const img = visibleArt(it.tile);

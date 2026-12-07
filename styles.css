@@ -1377,3 +1377,5 @@ html:not(.js) .tile:focus-within .tile__back {
 .more .pcard[aria-current="page"] .pcard__go svg { display: none; }
 @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
 .case__subtitle { margin-top: .4rem; font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.35 var(--serif); font-style: italic; color: var(--accent); }
+.brand-banner--logo { aspect-ratio: 16 / 7; background: #fff; border: 1px solid var(--divider); }
+.brand-banner--logo img { object-fit: contain; }
