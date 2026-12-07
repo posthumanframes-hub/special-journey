@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Reconciliation Tool — Harini</title>
+  <meta name="description" content="An in-house reconciliation tool, built to replace an off-the-shelf one, with an experience tailored to consumer transactions.">
+  <meta name="theme-color" content="#F9F6E9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    try { if (sessionStorage.getItem('hello')) document.documentElement.classList.add('seen'); else sessionStorage.setItem('hello', '1'); } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Shared ornament: a four-point spark, used sparingly -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12 16 12.9 12.9 16 12 24 11.1 16 8 12.9 0 12 8 11.1 11.1 8 12 0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 12"><path d="M0 6h17M12.5 1.5 17.5 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#article">Skip to content</a>
+
+  <header class="site-header">
+    <a class="monogram" href="index.html" aria-label="Harini — home">H.<svg class="spark" aria-hidden="true"><use href="#spark"/></svg></a>
+    <div class="header-end">
+      <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#wander">Wander</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="article case" id="article">
+    <a class="back-link" href="air-india.html"><svg aria-hidden="true"><use href="#arrow"/></svg>Projects with Air India Ltd.</a>
+
+    <header class="case__head">
+      <p class="article__kicker">Air India · 0→1</p>
+      <h1>Financial Reconciliation Tool</h1>
+      <p class="case__summary">An in-house reconciliation tool, built to replace an off-the-shelf one, with an experience tailored to consumer transactions.</p>
+    </header>
+
+    <section class="case__section">
+      <h2>Before</h2>
+      <p>Reconciliation ran on an off-the-shelf tool that was not built around the way consumer transactions needed to be checked and matched.</p>
+    </section>
+    <section class="case__section">
+      <h2>What I did</h2>
+      <p>I designed an in-house tool from 0 to 1, replacing the existing one with an improved user experience tailored to consumer transactions.</p>
+      <div class="ph-block" role="note"><span class="ph-block__tag">Placeholder</span>Optional: one or two images, and a line on the outcome.</div>
+    </section>
+
+    <nav class="more" aria-labelledby="more">
+      <h2 id="more">More projects at Air India</h2>
+      <ul role="list">
+        <li><a href="air-india.html#featured"><span class="more__tag">Case study</span><span class="more__title">Flight Ops & Ground Staff Allocation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="air-india-cabin-observations.html"><span class="more__tag">Air India · Feature</span><span class="more__title">Cabin Execution App: Observations</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="air-india-fraud-early-warning.html"><span class="more__tag">Air India · 0→1</span><span class="more__title">Fraud Early-Warning System</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I’m a product designer working with complex operational systems. I’m also curious about human behavior, particularly how it is shaped by culture and technology. I sometimes explore these questions through speculative artefacts.</p>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <ul class="contact-links" role="list">
+        <li><a href="index.html#contact">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/hmuralidharan/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://flowcv.com/resume/mtfq4s3gjd2h" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </section>
+  </footer>
+
+  <script>
+    // Theme toggle: follows the device setting until the visitor picks one.
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+      var dark = function () {
+        return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      };
+      var label = function () { btn.setAttribute('aria-label', dark() ? 'Switch to light theme' : 'Switch to dark theme'); };
+      label();
+      btn.addEventListener('click', function (e) {
+        var next = dark() ? 'light' : 'dark';
+        var apply = function () {
+          root.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (err) {}
+          label();
+        };
+        // A circle grows out from the toggle (where supported, motion allowed).
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        root.style.setProperty('--tx', x + 'px');
+        root.style.setProperty('--ty', y + 'px');
+        root.style.setProperty('--tr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+        document.startViewTransition(apply);
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    })();
+  </script>
+  <script src="script.js" defer></script>
+</body>
+</html>

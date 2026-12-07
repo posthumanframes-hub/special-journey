@@ -1,7 +1,7 @@
 """Build the Air India page and its single Work tile.
 
-The page holds one full case study (FEATURED) and brief gists of the other
-projects. It shares the site's header, themes and footer (taken from
+The page holds one full case study (FEATURED) and links to a short page for
+each other project. It shares the site's header, themes and footer (taken from
 athangudi.html). Sections not yet written show as clearly marked
 placeholders, so they are easy to spot and replace.
 
@@ -73,15 +73,7 @@ def page(top, bottom):
     others = [p for p in PROJECTS if p["slug"] != FEATURED]
     before = PH.format(f["before"]) if f["before"].startswith("[") else f["before"]
     meta = "".join(f'<div><dt>{k}</dt><dd>{PH.format("To add")}</dd></div>' for k in ["Role", "Team", "Timeline", "Platform"])
-    gists = "\n".join(f'''        <li class="gist" id="{p["slug"]}">
-          <span class="gist__tile" aria-hidden="true"><img class="art-dark" src="assets/tiles/{p["tile"]}.svg" alt="" width="400" height="400"><img class="art-light" src="assets/tiles/light/{p["tile"]}.svg" alt="" width="400" height="400"></span>
-          <div class="gist__text">
-            <p class="gist__tag">{p["tag"]}</p>
-            <h3>{p["title"]}</h3>
-            <p><strong>Before.</strong> {PH.format(p["before"]) if p["before"].startswith("[") else p["before"]}</p>
-            <p><strong>What I did.</strong> {p["after"]}</p>
-          </div>
-        </li>''' for p in others)
+    links = "\n".join(f'''        <li><a href="air-india-{p["slug"]}.html"><span class="more__tag">{p["tag"]}</span><span class="more__title">{p["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>''' for p in others)
     section = lambda h, hint: f'''      <section class="case__section">
         <h3>{h}</h3>
         {ph_block(hint)}
@@ -119,16 +111,53 @@ def page(top, bottom):
       </section>
 {section("Process", "Research, mapping, design and testing: what you learned at each step. Add 2–4 images or diagrams with captions.")}{section("Outcome", "What changed after launch: measurable results where you can share them, or qualitative feedback from users.")}{section("Reflection", "What you would do differently, or what this project taught you.")}    </article>
 
-    <section class="gists" aria-labelledby="more">
-      <h2 id="more">Other projects</h2>
+    <nav class="more" aria-labelledby="more">
+      <h2 id="more">More projects at Air India</h2>
       <ul role="list">
-{gists}
+{links}
       </ul>
-    </section>
+    </nav>
   </main>'''
     top = re.sub(r"<title>.*?</title>", "<title>Projects with Air India Ltd. — Harini</title>", top)
     top = re.sub(r'<meta name="description" content="[^"]*">',
                  '<meta name="description" content="Product design work at Air India Ltd.: one case study and brief notes on other projects.">', top)
+    return top + body + bottom
+
+
+def gist_page(p, top, bottom):
+    others = [q for q in PROJECTS if q["slug"] not in (FEATURED, p["slug"])]
+    before = PH.format(p["before"]) if p["before"].startswith("[") else p["before"]
+    rest = "\n".join(f'''        <li><a href="air-india-{q["slug"]}.html"><span class="more__tag">{q["tag"]}</span><span class="more__title">{q["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>''' for q in others)
+    f = next(q for q in PROJECTS if q["slug"] == FEATURED)
+    body = f'''<main class="article case" id="article">
+    <a class="back-link" href="air-india.html"><svg aria-hidden="true"><use href="#arrow"/></svg>Projects with Air India Ltd.</a>
+
+    <header class="case__head">
+      <p class="article__kicker">{p["tag"]}</p>
+      <h1>{p["title"]}</h1>
+      <p class="case__summary">{p["summary"]}</p>
+    </header>
+
+    <section class="case__section">
+      <h2>Before</h2>
+      <p>{before}</p>
+    </section>
+    <section class="case__section">
+      <h2>What I did</h2>
+      <p>{p["after"]}</p>
+      {ph_block("Optional: one or two images, and a line on the outcome.")}
+    </section>
+
+    <nav class="more" aria-labelledby="more">
+      <h2 id="more">More projects at Air India</h2>
+      <ul role="list">
+        <li><a href="air-india.html#featured"><span class="more__tag">Case study</span><span class="more__title">{f["title"]}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+{rest}
+      </ul>
+    </nav>
+  </main>'''
+    top = re.sub(r"<title>.*?</title>", f"<title>{p['title']} — Harini</title>", top)
+    top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{p["summary"]}">', top)
     return top + body + bottom
 
 
@@ -151,6 +180,10 @@ if __name__ == "__main__":
     bottom = shell[shell.index("</main>") + len("</main>"):]
     (ROOT / "air-india.html").write_text(page(top, bottom))
     print("wrote air-india.html")
+    for p in PROJECTS:
+        if p["slug"] != FEATURED:
+            (ROOT / f"air-india-{p['slug']}.html").write_text(gist_page(p, top, bottom))
+            print("wrote", f"air-india-{p['slug']}.html")
 
     idx = (ROOT / "index.html").read_text()
     start = idx.index('<ul class="tiles tiles--work" role="list">\n') + len('<ul class="tiles tiles--work" role="list">\n')
