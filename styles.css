@@ -1592,3 +1592,168 @@ body { line-height: 1.6; }
 .cs .ph { background: none; padding: 0; border-radius: 0; color: var(--muted-text); text-decoration: underline dashed rgb(var(--orbit) / .7); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .cs-sec h3.cs-mini { margin-top: 0; font: 500 1.05rem/1.35 var(--sans); color: var(--heading); }
 @media (max-width: 640px) { .cs-hero img[src*="air-india"] { object-position: 82% center; } }
+
+/* =====================================================================
+   Landing page refinements (desktop reference 1440 x 900)
+   1200px container, 24px gutters, 12-column grid, 80px nav,
+   hero 7:5, organisation row ~120px. Nav + hero + orgs = one viewport.
+   ===================================================================== */
+:root {
+  --gutter: max(24px, calc((100vw - 1200px) / 2));
+  --nav-h: 80px;
+  --orgs-h: 120px;
+}
+
+/* ---- navigation ---- */
+.site-header,
+.site-header.is-stuck {
+  min-height: var(--nav-h); height: var(--nav-h);
+  padding-top: 0; padding-bottom: 0;
+  box-shadow: none;
+}
+.site-header::after {
+  content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0;
+  height: 1px; background: var(--divider);
+}
+.nav { gap: clamp(28px, 3vw, 44px); }
+.nav a {
+  padding: 0; min-height: 44px;
+  font: 500 12.5px/1 var(--sans); letter-spacing: 1.5px;
+  transition: color 220ms var(--ease), background-size 220ms var(--ease);
+}
+.nav a:hover { color: var(--accent); }
+.header-end { gap: clamp(28px, 3vw, 44px); }
+.theme-toggle { width: 36px; height: 36px; transition: color 220ms var(--ease), border-color 220ms; }
+.theme-toggle:hover { color: var(--accent); }
+
+/* ---- hero ---- */
+.hero {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h) - var(--orgs-h));
+  max-width: 1200px; margin: 0 auto;
+}
+.hero__text { grid-column: 1 / span 7; }
+.hero__title { margin: 0; line-height: 1.05; color: var(--heading); }
+.hero__title .hello { display: block; font: 400 clamp(3rem, 5vw, 4.25rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.hero__title .name { display: block; font: 500 clamp(4.25rem, 6.6vw, 5.75rem)/1.05 var(--hand); letter-spacing: 0; margin-top: .02em; }
+.hero__role {
+  margin-top: 24px; max-width: 520px;
+  font: 400 clamp(1.25rem, 1.6vw, 1.45rem)/1.45 var(--sans); color: var(--heading);
+}
+.hero__role em { font-style: normal; color: var(--accent); }
+.hero__role .rotator { display: inline; min-height: 0; }
+.hero__now {
+  display: flex; align-items: center; gap: 10px; margin-top: 20px;
+  font: 400 14.5px/1.4 var(--sans); color: var(--muted-text);
+}
+.hero__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; }
+.cta {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font: 500 14px/1 var(--sans); letter-spacing: .02em; text-decoration: none;
+}
+.cta::after {
+  content: ""; position: absolute; left: 0; right: 22px; bottom: 12px; height: 1px;
+  background: currentColor; opacity: .45;
+  transform-origin: left; transition: transform 320ms var(--ease), opacity 320ms;
+}
+.cta:hover::after, .cta:focus-visible::after { opacity: 1; animation: cta-line 420ms var(--ease); }
+@keyframes cta-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cta svg { width: 14px; height: 9px; transition: translate 240ms var(--ease); }
+.cta:hover svg { translate: 3px 0; }
+.cta--primary { color: var(--heading); }
+.cta--secondary { color: color-mix(in srgb, var(--accent) 85%, var(--text)); }
+
+/* portrait: original photo over a faint Athangudi line rosette and a soft violet glow */
+.hero__portrait {
+  grid-column: 8 / span 5; justify-self: center; position: relative;
+  margin: 0; width: min(370px, 100%);
+}
+.hero__portrait img {
+  position: relative; z-index: 2; display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 52px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 52px), transparent);
+}
+.hero__pattern {
+  position: absolute; z-index: 1; left: 50%; top: 44%; width: 460px; max-width: 124%;
+  aspect-ratio: 1; translate: -50% -50%;
+  color: var(--accent); opacity: .2;
+}
+.hero__glow {
+  position: absolute; z-index: 0; left: 50%; top: 44%; width: 520px; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%);
+  opacity: .55; pointer-events: none;
+}
+
+/* ---- organisation row ---- */
+.orgs {
+  position: relative; max-width: 1200px; margin: 0 auto;
+  min-height: var(--orgs-h); padding: 26px 0 24px;
+  border-top: 1px solid var(--divider);
+  display: flex; flex-direction: column; justify-content: center; gap: 18px;
+}
+.orgs__title { font: 500 10.5px/1.3 var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--muted-text); }
+.orgs__row {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.org {
+  position: relative; display: block;
+  height: var(--h); width: calc(var(--h) * var(--ar));
+  background-color: var(--text);
+  -webkit-mask: var(--src) center / contain no-repeat;
+          mask: var(--src) center / contain no-repeat;
+  opacity: .65; transition: opacity 260ms var(--ease);
+}
+.org__color { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 260ms var(--ease); }
+.orgs__row li:hover .org { opacity: 1; }
+.orgs__row li:hover .org:has(.org__color) { background-color: transparent; -webkit-mask: none; mask: none; }
+.orgs__row li:hover .org__color { opacity: 1; }
+
+/* first-visit hello sequence for the new hero */
+html.js:not(.seen) .hero__title .hello { animation: rise 600ms var(--ease) 150ms both; }
+html.js:not(.seen) .hero__title .name  { display: block; animation: write 1100ms cubic-bezier(.5, .1, .4, 1) 550ms both; }
+html.js:not(.seen) .hero__role         { animation: rise 600ms var(--ease) 1400ms both; }
+html.js:not(.seen) .hero__now          { animation: rise 600ms var(--ease) 1600ms both; }
+html.js:not(.seen) .hero__ctas         { animation: rise 600ms var(--ease) 1800ms both; }
+html.js:not(.seen) .hero__portrait     { animation: appear 900ms var(--ease) 700ms both; }
+html.js:not(.seen) .orgs               { animation: rise 700ms var(--ease) 2000ms both; }
+
+/* ---- tablet & phone ---- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; row-gap: 40px; padding: 40px 0 48px; }
+  .hero__text, .hero__portrait { grid-column: 1; }
+  .hero__portrait { width: min(280px, 72vw); }
+  .hero__pattern { width: 340px; max-width: 130%; }
+  .hero__glow { width: 380px; }
+  .orgs { min-height: 0; padding: 28px 0 32px; }
+  .orgs__row { flex-wrap: wrap; justify-content: flex-start; gap: 22px 36px; }
+}
+@media (max-width: 480px) {
+  .hero__title .hello { font-size: 2.6rem; }
+  .hero__title .name { font-size: 3.9rem; }
+  .hero__role { font-size: 1.15rem; }
+  .orgs__row { gap: 20px 28px; }
+  .org { height: calc(var(--h) * .85); width: calc(var(--h) * .85 * var(--ar)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta::after, .cta svg, .org, .org__color, .nav a { transition: none; animation: none !important; }
+}
+.layout { padding-top: 0; }
+.hero, .orgs { width: 100%; }
+.hero { overflow: visible; }
+@media (max-width: 900px) { .hero__portrait { overflow: visible; } .hero { overflow-x: clip; } }
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero *, html.js .hero, html.js .orgs { animation: none !important; }
+}
+@media (max-width: 640px) {
+  .header-end { gap: 6px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 11px; letter-spacing: 1px; }
+}
+@media (max-width: 380px) {
+  .nav { gap: 9px; }
+  .nav a { font-size: 10px; letter-spacing: .6px; }
+}

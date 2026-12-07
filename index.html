@@ -45,41 +45,34 @@
   </header>
 
   <main class="layout">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="hero-deco" aria-hidden="true">
-        <span class="hero-orbit"></span>
-        <svg class="spark hero-spark hero-spark--knot"><use href="#spark"/></svg>
-        <svg class="spark hero-spark hero-spark--end"><use href="#spark"/></svg>
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero__text">
+        <h1 id="intro-title" class="hero__title"><span class="hello">Hi, I am</span> <span class="name">Harini.</span></h1>
+        <p class="hero__role"><span class="sr-only">Product designer, systems thinker &amp; speculative design researcher.</span><span aria-hidden="true">Product designer, systems thinker&nbsp;&amp; <em class="rotator" data-phrases="speculative design researcher.|maker of curious artefacts.|student of everyday futures.">speculative design researcher.</em></span></p>
+        <p class="hero__now"><span class="hero__dot" aria-hidden="true"></span>Currently exploring rituals, memory &amp; machines</p>
+        <p class="hero__ctas">
+          <a class="cta cta--primary" href="#work">Explore work<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="cta cta--secondary" href="#wander">Wander<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </p>
       </div>
-      <div class="intro__row">
-        <div class="intro__text">
-          <h1 id="intro-title"><span class="hello">Hi, I am</span> <span class="nowrap"><span class="name">Harini.</span><button class="spark-btn" type="button" aria-label="Sparkle"><svg class="spark spark--title" aria-hidden="true"><use href="#spark"/></svg></button></span></h1>
-          <p class="role"><span class="sr-only">Product designer, systems thinker &amp; speculative design researcher.</span><span aria-hidden="true">Product designer, systems thinker&nbsp;&amp; <em class="rotator" data-phrases="speculative design researcher.|maker of curious artefacts.|student of everyday futures.">speculative design researcher.</em></span></p>
-          <p class="now"><span class="now__dot" aria-hidden="true"></span>Currently exploring rituals, memory &amp; machines</p>
-          <hr class="short-rule">
-        </div>
-        <figure class="portrait">
-          <span class="portrait__disc" aria-hidden="true"></span>
-          <span class="portrait__frame" aria-hidden="true"></span>
-          <img src="assets/portrait-815.webp" srcset="assets/portrait-815.webp 815w, assets/portrait.webp 1629w" sizes="(max-width: 1080px) min(36vw, 240px), min(20vw, 330px)" width="815" height="1086" alt="Photograph of Harini: long dark hair with violet streaks, gold hoop earrings and a black ruffled-neck top.">
-        </figure>
-      </div>
-      <a class="scroll-cue" href="#work"><span>Scroll to see work</span></a>
+      <figure class="hero__portrait">
+        <span class="hero__glow" aria-hidden="true"></span>
+        <svg class="hero__pattern" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".55"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="12"/><rect x="36" y="36" width="128" height="128"/><rect x="36" y="36" width="128" height="128" transform="rotate(45 100 100)"/><circle cx="134.00" cy="100.00" r="34"/><circle cx="124.04" cy="124.04" r="34"/><circle cx="100.00" cy="134.00" r="34"/><circle cx="75.96" cy="124.04" r="34"/><circle cx="66.00" cy="100.00" r="34"/><circle cx="75.96" cy="75.96" r="34"/><circle cx="100.00" cy="66.00" r="34"/><circle cx="124.04" cy="75.96" r="34"/><line x1="160.81" y1="112.10" x2="188.27" y2="117.56"/><line x1="151.55" y1="134.45" x2="174.83" y2="150.00"/><line x1="134.45" y1="151.55" x2="150.00" y2="174.83"/><line x1="112.10" y1="160.81" x2="117.56" y2="188.27"/><line x1="87.90" y1="160.81" x2="82.44" y2="188.27"/><line x1="65.55" y1="151.55" x2="50.00" y2="174.83"/><line x1="48.45" y1="134.45" x2="25.17" y2="150.00"/><line x1="39.19" y1="112.10" x2="11.73" y2="117.56"/><line x1="39.19" y1="87.90" x2="11.73" y2="82.44"/><line x1="48.45" y1="65.55" x2="25.17" y2="50.00"/><line x1="65.55" y1="48.45" x2="50.00" y2="25.17"/><line x1="87.90" y1="39.19" x2="82.44" y2="11.73"/><line x1="112.10" y1="39.19" x2="117.56" y2="11.73"/><line x1="134.45" y1="48.45" x2="150.00" y2="25.17"/><line x1="151.55" y1="65.55" x2="174.83" y2="50.00"/><line x1="160.81" y1="87.90" x2="188.27" y2="82.44"/><circle cx="194.00" cy="100.00" r="4"/><circle cx="166.47" cy="166.47" r="4"/><circle cx="100.00" cy="194.00" r="4"/><circle cx="33.53" cy="166.47" r="4"/><circle cx="6.00" cy="100.00" r="4"/><circle cx="33.53" cy="33.53" r="4"/><circle cx="100.00" cy="6.00" r="4"/><circle cx="166.47" cy="33.53" r="4"/></g></svg>
+        <img src="assets/portrait-815.webp" srcset="assets/portrait-815.webp 815w, assets/portrait.webp 1629w" sizes="(max-width: 900px) 260px, 370px" width="815" height="1086" alt="Photograph of Harini: long dark hair with violet streaks, gold hoop earrings and a black ruffled-neck top.">
+      </figure>
     </section>
 
-    <section class="clients" aria-labelledby="clients-title">
-      <h2 id="clients-title" class="clients__title">Worked with</h2>
-      <div class="clients__viewport">
-        <ul class="clients__track" role="list">
-          <li><img src="assets/logos/air-india.webp" alt="Air India" width="520" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/nasa-jpl.webp" alt="NASA Jet Propulsion Laboratory" width="252" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/dm-iisc.webp" alt="Department of Design and Manufacturing, Indian Institute of Science" width="322" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/fes.webp" alt="Friedrich-Ebert-Stiftung" width="232" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/it-for-change.webp" alt="IT for Change" width="212" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/zifo.webp" alt="Zifo" width="291" height="160" loading="lazy"></li>
-          <li><img src="assets/logos/wipro.webp" alt="WIRIN (Wipro IISc Innovation Network), a Wipro initiative" width="197" height="160" loading="lazy"></li>
-        </ul>
-      </div>
+    <section class="orgs" aria-labelledby="orgs-title">
+      <h2 id="orgs-title" class="orgs__title">Worked with</h2>
+      <ul class="orgs__row" role="list">
+          <li><span class="org" role="img" aria-label="Air India" style="--src: url(assets/logos/air-india-t.webp); --h: 22px; --ar: 4.375"></span></li>
+          <li><span class="org" role="img" aria-label="NASA Jet Propulsion Laboratory" style="--src: url(assets/logos/nasa-jpl-t.webp); --h: 32px; --ar: 1.672"><img class="org__color" src="assets/logos/nasa-jpl-t.webp" alt="" width="214" height="128" loading="lazy"></span></li>
+          <li><span class="org" role="img" aria-label="Department of Design and Manufacturing, Indian Institute of Science" style="--src: url(assets/logos/dm-iisc-t.webp); --h: 30px; --ar: 2.172"><img class="org__color" src="assets/logos/dm-iisc-t.webp" alt="" width="278" height="128" loading="lazy"></span></li>
+          <li><span class="org" role="img" aria-label="Friedrich-Ebert-Stiftung" style="--src: url(assets/logos/fes-t.webp); --h: 30px; --ar: 1.508"></span></li>
+          <li><span class="org" role="img" aria-label="IT for Change" style="--src: url(assets/logos/it-for-change-t.webp); --h: 32px; --ar: 1.375"><img class="org__color" src="assets/logos/it-for-change-t.webp" alt="" width="176" height="128" loading="lazy"></span></li>
+          <li><span class="org" role="img" aria-label="Zifo" style="--src: url(assets/logos/zifo-t.webp); --h: 26px; --ar: 1.992"><img class="org__color" src="assets/logos/zifo-t.webp" alt="" width="255" height="128" loading="lazy"></span></li>
+          <li><span class="org" role="img" aria-label="WIRIN (Wipro IISc Innovation Network), a Wipro initiative" style="--src: url(assets/logos/wipro-t.webp); --h: 32px; --ar: 1.266"><img class="org__color" src="assets/logos/wipro-t.webp" alt="" width="162" height="128" loading="lazy"></span></li>
+      </ul>
     </section>
 
     <div class="mural">

@@ -463,24 +463,6 @@
   window.addEventListener('load', reset);
 })();
 
-// "Worked with" carousel: a slow, continuous strip of logos. The list is
-// repeated (hidden from screen readers) so it loops seamlessly. It pauses on
-// hover or focus; with reduced motion it is a static row.
-(() => {
-  const box = document.querySelector('.clients');
-  if (!box) return;
-  const track = box.querySelector('.clients__track');
-  const originals = [...track.children];
-  for (let r = 0; r < 3; r++) originals.forEach((li) => {
-    const c = li.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    const im = c.querySelector('img'); if (im) im.alt = '';
-    const tx = c.querySelector('[role="img"]'); if (tx) { tx.removeAttribute('role'); tx.removeAttribute('aria-label'); }
-    track.appendChild(c);
-  });
-  box.style.setProperty('--sets', 4);
-})();
-
 // Case-study section list: highlight the section being read.
 (() => {
   const links = [...document.querySelectorAll('.cs-toc a')];
