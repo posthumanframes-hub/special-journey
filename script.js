@@ -328,7 +328,16 @@
     canvas.setAttribute('aria-hidden', 'true');
     front.appendChild(canvas);
     front.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.addEventListener('load', () => kick()); });
-    return { tile, front, canvas, ctx: canvas.getContext('2d'), d: REST, target: REST, burst: 0, pts: null, size: 0, n: 0 };
+    let wasActive = false;
+    new MutationObserver(() => {
+      const on = tile.classList.contains('is-active');
+      if (on === wasActive) return;          // only react to reveal / hide
+      wasActive = on;
+      const it = items.find((x) => x.tile === tile);
+      if (it) it.drawn = false;
+      kick();
+    }).observe(tile, { attributes: true, attributeFilter: ['class'] });
+    return { tile, front, canvas, ctx: canvas.getContext('2d'), d: REST, target: REST, burst: 0, part: 0, pts: null, size: 0, n: 0 };
   });
 
   let mx = -1e4, my = -1e4, running = false, broken = false;
@@ -360,6 +369,17 @@
     for (const p of pts) {
       let x = p.u * S, y = p.v * S;
       const depth = 0.55 + 0.45 * (p.z + 1) / 2;
+      // revealed: dots stream outward from the middle toward (and past) the edges
+      if (it.part > 0.001) {
+        // measured to the square edge, so the dots gather into a frame around the text
+        const ox = x - S / 2, oy = y - S / 2;
+        const r0 = Math.max(Math.abs(ox), Math.abs(oy)) / (S / 2);
+        const k = r0 > 0.02 ? 1 / r0 : 0;
+        const ux = r0 > 0.02 ? ox * k / (S / 2) : p.dx, uy = r0 > 0.02 ? oy * k / (S / 2) : p.dy;
+        const r1 = r0 + it.part * (0.97 + 0.06 * depth - r0) * 0.92;
+        x = S / 2 + ux * r1 * S / 2; y = S / 2 + uy * r1 * S / 2;
+        if (p.ph / (Math.PI * 2) < it.part * 0.5) continue;   // the cloud thins as it parts
+      }
       x += (p.dx * spread * depth) + Math.sin(t / 900 + p.ph) * 1.6 * dpr * Math.max(0, d - REST);
       y += (p.dy * spread * depth) + Math.cos(t / 1100 + p.ph) * 1.6 * dpr * Math.max(0, d - REST);
       const ax = x - cxp, ay = y - cyp, dist = Math.hypot(ax, ay) || 1;
@@ -367,7 +387,7 @@
       x += (ax / dist) * push; y += (ay / dist) * push;
       const shade = 0.82 + 0.3 * (p.z + 1) / 2;
       ctx.fillStyle = `rgb(${Math.min(255, p.r * shade) | 0},${Math.min(255, p.g * shade) | 0},${Math.min(255, p.b * shade) | 0})`;
-      const s = dot * depth;
+      const s = dot * depth * (1 - 0.3 * it.part);
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
   };
@@ -378,14 +398,17 @@
       // target from proximity (fine pointers), plus any touch burst
       const goal = Math.max(it.target, it.burst, REST);
       it.burst *= 0.9;
-      const settled = Math.abs(goal - it.d) < 0.003 && goal === REST;
-      it.d = settled ? REST : it.d + (goal - it.d) * 0.14;
+      const partGoal = it.tile.classList.contains('is-active') && !still.matches ? 1 : 0;
+      it.part = Math.abs(partGoal - it.part) < 0.003 ? partGoal : it.part + (partGoal - it.part) * 0.16;
+      const settled = Math.abs(goal - it.d) < 0.003 && goal === REST && it.part === partGoal && (partGoal === 0);
+      const held = it.part === 1 && partGoal === 1 && Math.abs(goal - it.d) < 0.003;   // fully parted, nothing else moving
+      it.d = Math.abs(goal - it.d) < 0.003 ? goal : it.d + (goal - it.d) * 0.14;
       if (!prepare(it)) continue;                  // artwork not loaded yet: redrawn on its load event
-      it.tile.classList.add('is-cloud');
-      if (it.drawn && settled) continue;           // still cloud already on screen
-      draw(it, settled ? 0 : t);
-      it.drawn = settled;
-      if (!settled) any = true;
+      if (!it.tile.classList.contains('is-cloud')) it.tile.classList.add('is-cloud');
+      if (it.drawn && (settled || held)) continue;   // still cloud already on screen
+      draw(it, settled || held ? 0 : t);
+      it.drawn = settled || held;
+      if (!settled && !held) any = true;
     }
     running = any;
     if (any) requestAnimationFrame(tick);

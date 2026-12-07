@@ -1192,3 +1192,39 @@ html.seen .scroll-cue::after { animation: none; }
 .tile.is-cloud .tile__front img { opacity: 0; }
 .tile.is-cloud .tile__front { overflow: visible; box-shadow: none; }
 .tile.is-cloud .tile__front::before, .tile.is-cloud .tile__front::after { opacity: 0; }
+
+/* =====================================================================
+   Reveal without flipping: the cloud parts and the project text fades in
+   on a soft panel in the middle. Same size, position and behaviour.
+   ===================================================================== */
+.tile .tile__inner,
+.tile.is-active .tile__inner,
+.tile.is-active[data-flip] .tile__inner,
+html:not(.js) .tile:hover .tile__inner,
+html:not(.js) .tile:focus-within .tile__inner { transform: none; }
+.tile .tile__back,
+.tile[data-flip] .tile__back { transform: none; }
+.tile__back {
+  opacity: 0;                 /* opacity only: its link must stay reachable by Tab */
+  transition: opacity 220ms var(--ease);
+  background: color-mix(in srgb, var(--back-bg) 90%, transparent);
+  box-shadow: 0 0 22px 10px color-mix(in srgb, var(--back-bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.tile__back::before { display: none; }               /* the dots are the motif now */
+.tile__back::after { border-color: rgb(var(--frame) / .3); }
+.tile.is-active .tile__back,
+html:not(.js) .tile:hover .tile__back,
+html:not(.js) .tile:focus-within .tile__back {
+  opacity: 1;
+  transition: opacity 320ms var(--ease) 120ms;
+}
+/* the text drifts up slightly as it surfaces */
+.tile__back > * { transition: translate 360ms var(--ease) 120ms; }
+.tile:not(.is-active) .tile__back > * { translate: 0 6px; }
+/* no lift or dimming tied to the old flip; neighbours still recede a little */
+.tile.is-active .tile__inner { top: 0; bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tile__back, .tile.is-active .tile__back { transition: opacity 160ms linear; }
+  .tile__back > *, .tile:not(.is-active) .tile__back > * { translate: none; }
+}
