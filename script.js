@@ -280,3 +280,148 @@
     tile.style.setProperty('--wy', `${d < 0.5 ? 4 : 96}%`);
   });
 })();
+
+// Point cloud on approach: as the cursor nears a tile, its surface breaks
+// into a cloud of dots sampled from its own artwork; it re-assembles as the
+// cursor moves away. On touch, a tap gives a brief scatter. Off with reduced
+// motion; the solid tile is always what shows at rest.
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const RANGE = 150;                 // px from the tile edge where it starts to loosen
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cache = new Map();           // image src -> sampled points
+
+  const visibleArt = (tile) =>
+    [...tile.querySelectorAll('.tile__front img')].find((im) => im.offsetParent !== null || getComputedStyle(im).display !== 'none');
+
+  const sample = (img, n) => {
+    const key = img.currentSrc || img.src;
+    if (cache.has(key + n)) return cache.get(key + n);
+    const c = document.createElement('canvas');
+    c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, n, n);
+    const data = g.getImageData(0, 0, n, n).data;   // throws if the image taints the canvas
+    const pts = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const i = (y * n + x) * 4;
+      if (data[i + 3] < 40) continue;
+      const a = Math.random() * Math.PI * 2;
+      pts.push({
+        u: (x + 0.5) / n, v: (y + 0.5) / n,
+        r: data[i], g: data[i + 1], b: data[i + 2],
+        z: Math.random() * 2 - 1,
+        dx: Math.cos(a), dy: Math.sin(a),
+        ph: Math.random() * Math.PI * 2,
+      });
+    }
+    cache.set(key + n, pts);
+    return pts;
+  };
+
+  const items = [...document.querySelectorAll('.tile')].map((tile) => {
+    const front = tile.querySelector('.tile__front');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'tile__cloud';
+    canvas.setAttribute('aria-hidden', 'true');
+    front.appendChild(canvas);
+    return { tile, front, canvas, ctx: canvas.getContext('2d'), d: 0, target: 0, burst: 0, pts: null, size: 0, n: 0 };
+  });
+
+  let mx = -1e4, my = -1e4, running = false, broken = false;
+
+  const prepare = (it) => {
+    const w = it.front.clientWidth;
+    if (!w) return false;
+    const n = w < 200 ? 56 : w < 300 ? 72 : 90;
+    if (it.size !== w || it.n !== n || !it.pts) {
+      const img = visibleArt(it.tile);
+      if (!img || !img.complete || !img.naturalWidth) return false;
+      try { it.pts = sample(img, n); } catch (e) { broken = true; return false; }
+      it.size = w; it.n = n;
+      it.canvas.width = it.canvas.height = Math.round(w * dpr * 1.5);
+    }
+    return true;
+  };
+
+  const draw = (it, t) => {
+    const { ctx, pts, size, n } = it;
+    const S = size * dpr, cell = S / n, d = it.d;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, it.canvas.width, it.canvas.height);
+    ctx.translate(S * 0.25, S * 0.25);   // canvas is 1.5× the tile so drifting dots aren't clipped
+    const spread = S * 0.11 * d * d, dot = cell * (0.9 - 0.25 * d);
+    // the cursor pushes dots away a little, as if blowing on them
+    const r = it.tile.getBoundingClientRect();
+    const cxp = ((mx - r.left) / r.width) * S, cyp = ((my - r.top) / r.height) * S;
+    for (const p of pts) {
+      let x = p.u * S, y = p.v * S;
+      const depth = 0.55 + 0.45 * (p.z + 1) / 2;
+      x += (p.dx * spread * depth) + Math.sin(t / 900 + p.ph) * 1.6 * dpr * d;
+      y += (p.dy * spread * depth) + Math.cos(t / 1100 + p.ph) * 1.6 * dpr * d;
+      const ax = x - cxp, ay = y - cyp, dist = Math.hypot(ax, ay) || 1;
+      const push = d * d * Math.max(0, 1 - dist / (S * 0.5)) * S * 0.07;
+      x += (ax / dist) * push; y += (ay / dist) * push;
+      const shade = 0.82 + 0.3 * (p.z + 1) / 2;
+      ctx.fillStyle = `rgb(${Math.min(255, p.r * shade) | 0},${Math.min(255, p.g * shade) | 0},${Math.min(255, p.b * shade) | 0})`;
+      const s = dot * depth;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  };
+
+  const tick = (t) => {
+    let any = false;
+    for (const it of items) {
+      // target from proximity (fine pointers), plus any touch burst
+      it.d += ((Math.max(it.target, it.burst)) - it.d) * 0.14;
+      it.burst *= 0.9;
+      if (it.d < 0.004 && it.target === 0 && it.burst < 0.004) {
+        if (it.tile.classList.contains('is-cloud')) { it.tile.classList.remove('is-cloud'); it.ctx.setTransform(1, 0, 0, 1, 0, 0); it.ctx.clearRect(0, 0, it.canvas.width, it.canvas.height); }
+        it.d = 0; continue;
+      }
+      any = true;
+      if (!prepare(it)) continue;
+      it.tile.classList.add('is-cloud');
+      it.tile.style.setProperty('--cloud', Math.min(1, it.d / 0.12).toFixed(3));
+      draw(it, t);
+    }
+    running = any;
+    if (any) requestAnimationFrame(tick);
+  };
+  const kick = () => { if (!running && !broken) { running = true; requestAnimationFrame(tick); } };
+
+  const updateTargets = () => {
+    for (const it of items) {
+      const r = it.tile.getBoundingClientRect();
+      if (r.bottom < -RANGE || r.top > innerHeight + RANGE) { it.target = 0; continue; }
+      const dx = Math.max(r.left - mx, 0, mx - r.right);
+      const dy = Math.max(r.top - my, 0, my - r.bottom);
+      const dist = Math.hypot(dx, dy);
+      it.target = dist >= RANGE ? 0 : Math.pow(1 - dist / RANGE, 1.5);
+    }
+    kick();
+  };
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !finePointer.matches || still.matches) return;
+    mx = e.clientX; my = e.clientY;
+    updateTargets();
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { mx = my = -1e4; updateTargets(); });
+  window.addEventListener('scroll', () => { if (mx > -1e4) updateTargets(); }, { passive: true });
+
+  // touch: a brief scatter as the tile is tapped
+  items.forEach((it) => {
+    it.tile.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || still.matches) return;
+      it.burst = 0.7; kick();
+    });
+  });
+
+  // theme changes swap the artwork, so re-sample
+  const reset = () => items.forEach((it) => { it.pts = null; });
+  new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reset);
+  window.addEventListener('resize', reset);
+})();
