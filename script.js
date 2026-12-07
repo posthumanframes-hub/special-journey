@@ -347,12 +347,13 @@
   const prepare = (it) => {
     const w = it.front.clientWidth;
     if (!w) return false;
-    const dense = it.tile.querySelector('.tile__front img[src*="air-india"], .tile__front img[src*="logo-"]');   // logos need finer dots
-    const n = dense ? 130 : w < 200 ? 56 : w < 300 ? 72 : 90;
+    const isLogo = it.tile.querySelector('.tile__front img[src*="logo-"]');
+    const dense = isLogo || it.tile.querySelector('.tile__front img[src*="air-india"]');   // logos need finer dots
+    const n = isLogo ? 160 : dense ? 130 : w < 200 ? 56 : w < 300 ? 72 : 90;
     if (it.size !== w || it.n !== n || !it.pts) {
       const img = visibleArt(it.tile);
       if (!img || !img.complete || !img.naturalWidth) return false;
-      try { it.pts = sample(img, n); } catch (e) { broken = true; return false; }
+      try { it.pts = sample(img, n); it.src = img.currentSrc || img.src; } catch (e) { broken = true; return false; }
       it.size = w; it.n = n;
       it.canvas.width = it.canvas.height = Math.round(w * dpr * 1.5);
     }
@@ -365,6 +366,13 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, it.canvas.width, it.canvas.height);
     ctx.translate(S * 0.25, S * 0.25);   // canvas is 1.5× the tile so drifting dots aren't clipped
+    const logo = /logo-/.test(it.src || '');
+    if (logo) {                          // logos sit on a white card so they stay readable
+      ctx.globalAlpha = 1 - it.part;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.roundRect(0, 0, S, S, 10 * dpr); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
     const spread = S * 0.11 * d * d, dot = cell * (0.9 - 0.25 * d);
     // the cursor pushes dots away a little, as if blowing on them
     const r = it.tile.getBoundingClientRect();
@@ -388,7 +396,7 @@
       const ax = x - cxp, ay = y - cyp, dist = Math.hypot(ax, ay) || 1;
       const push = d * d * Math.max(0, 1 - dist / (S * 0.5)) * S * 0.07;
       x += (ax / dist) * push; y += (ay / dist) * push;
-      const shade = 0.82 + 0.3 * (p.z + 1) / 2;
+      const shade = logo ? 1 : 0.82 + 0.3 * (p.z + 1) / 2;
       ctx.fillStyle = `rgb(${Math.min(255, p.r * shade) | 0},${Math.min(255, p.g * shade) | 0},${Math.min(255, p.b * shade) | 0})`;
       const s = dot * depth * (1 - 0.3 * it.part);
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
