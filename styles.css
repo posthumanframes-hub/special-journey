@@ -1757,3 +1757,18 @@ html.js:not(.seen) .orgs               { animation: rise 700ms var(--ease) 2000m
   .nav { gap: 9px; }
   .nav a { font-size: 10px; letter-spacing: .6px; }
 }
+/* portrait: a long, eased fade instead of a short linear one */
+.hero__portrait img {
+  -webkit-mask-image: linear-gradient(to bottom,
+    #000 0%, #000 70%, rgb(0 0 0 / .92) 76%, rgb(0 0 0 / .75) 82%,
+    rgb(0 0 0 / .5) 88%, rgb(0 0 0 / .25) 94%, rgb(0 0 0 / .08) 98%, transparent 100%);
+          mask-image: linear-gradient(to bottom,
+    #000 0%, #000 70%, rgb(0 0 0 / .92) 76%, rgb(0 0 0 / .75) 82%,
+    rgb(0 0 0 / .5) 88%, rgb(0 0 0 / .25) 94%, rgb(0 0 0 / .08) 98%, transparent 100%);
+}
+
+/* portrait: pattern removed; a long, eased fade into the page */
+.hero__portrait img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / 0.980) 67.0%, rgb(0 0 0 / 0.926) 70.0%, rgb(0 0 0 / 0.844) 73.0%, rgb(0 0 0 / 0.741) 76.0%, rgb(0 0 0 / 0.624) 79.0%, rgb(0 0 0 / 0.500) 82.0%, rgb(0 0 0 / 0.376) 85.0%, rgb(0 0 0 / 0.259) 88.0%, rgb(0 0 0 / 0.156) 91.0%, rgb(0 0 0 / 0.074) 94.0%, rgb(0 0 0 / 0.020) 97.0%, rgb(0 0 0 / 0.000) 100.0%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / 0.980) 67.0%, rgb(0 0 0 / 0.926) 70.0%, rgb(0 0 0 / 0.844) 73.0%, rgb(0 0 0 / 0.741) 76.0%, rgb(0 0 0 / 0.624) 79.0%, rgb(0 0 0 / 0.500) 82.0%, rgb(0 0 0 / 0.376) 85.0%, rgb(0 0 0 / 0.259) 88.0%, rgb(0 0 0 / 0.156) 91.0%, rgb(0 0 0 / 0.074) 94.0%, rgb(0 0 0 / 0.020) 97.0%, rgb(0 0 0 / 0.000) 100.0%);
+}
