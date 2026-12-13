@@ -1775,3 +1775,7 @@ html.js:not(.seen) .orgs               { animation: rise 700ms var(--ease) 2000m
 
 /* without the 'currently exploring' line, the links sit 32px under the role */
 .hero__role + .hero__ctas { margin-top: 32px; }
+
+/* About: day job first, then a quieter line for personal work */
+#about p + p { margin-top: 1rem; }
+.about__aside { font-style: italic; }
